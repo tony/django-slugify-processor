@@ -7,11 +7,13 @@ import typing as t
 import pytest
 from django.apps import apps
 
+from test_app.models import MyModel
+
 
 @pytest.mark.django_db
 def test_models_passthrough(settings: t.Any) -> None:
     """django-slugify-processor defaults to django's behavior if not set."""
-    MyModel = apps.get_model("test_app.MyModel")
+    assert apps.get_model("test_app.MyModel") is MyModel
     entered = "c++"
     expected = "c"
 
@@ -25,7 +27,6 @@ def test_models_passthrough(settings: t.Any) -> None:
 def test_models(settings: t.Any) -> None:
     """django-slugify-processor uses SLUGIFY_PROCESSORS if set."""
     settings.SLUGIFY_PROCESSORS = ["test_app.coding.slugify_programming"]
-    MyModel = apps.get_model("test_app.MyModel")
     entered = "c++"
     expected = "cpp"
 
