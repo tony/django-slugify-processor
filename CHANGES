@@ -21,6 +21,8 @@ $ uv add django-slugify-processor --prerelease allow
 - _Add your latest changes from PRs here_
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
+Contributors can run ty across the slugify processor, its Django test models and the documentation build. ([#431](https://github.com/tony/django-slugify-processor/pull/431))
+
 ### Breaking changes
 
 #### Python 3.11 is the minimum supported release
