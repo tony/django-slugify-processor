@@ -18,7 +18,7 @@ what was asked for.
 | `tests/` | pytest + pytest-django suite; `tests/settings.py` is the Django settings module |
 | `docs/` | Sphinx site (MyST Markdown) |
 | `CHANGES` | Changelog; rendered as `docs/history.md` |
-| `pyproject.toml` | Metadata, dependencies, ruff/mypy/pytest config |
+| `pyproject.toml` | Metadata, dependencies, ruff/ty/pytest config |
 | `justfile`, `docs/justfile` | Task runner recipes |
 
 ## Which policy applies
