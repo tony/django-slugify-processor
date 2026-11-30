@@ -55,7 +55,7 @@ $ uv run ruff check . --fix --show-fixes
 Type-check:
 
 ```console
-$ uv run mypy
+$ uv run ty check --error-on-warning
 ```
 
 Test:
@@ -75,7 +75,7 @@ $ just ruff
 ```
 
 ```console
-$ just mypy
+$ just ty
 ```
 
 ```console
@@ -93,14 +93,15 @@ Before claiming a test or a gate works, show it failing. A gate that has
 never been red is an assumption.
 
 CI (`.github/workflows/tests.yml`) is the order of record: it runs
-`ruff check .`, `ruff format . --check`, `mypy .`, and
+`ruff check .`, `ruff format . --check`, `ty check --error-on-warning`, and
 `py.test --cov=./ --cov-report=xml` across the Python/Django matrix. Every
 gate it runs has to pass before a change is done.
 
 ### Code style
 
-[ruff] handles linting, formatting, and import sorting; [mypy] runs in
-`strict` mode (`pyproject.toml`, `[tool.mypy]`). Namespace imports
+[ruff] checks annotations, formatting, and import sorting. [ty] checks the package, tests, example app, and Sphinx configuration. The Django stubs describe model field values and managers. Django validates field names passed to model constructors and queryset filters, and model labels passed to the app registry, at runtime.
+
+Namespace imports
 (`import typing as t`) are preferred over `from module import *`, and every
 module opens with `from __future__ import annotations` — ruff's isort
 config (`required-imports`) enforces the latter automatically. Docstrings
@@ -108,7 +109,7 @@ follow one enforced dialect (NumPy, via `ruff`'s `pydocstyle` rules); see
 [WRITING.md](WRITING.md#docstrings) for what to put in them.
 
 [ruff]: https://ruff.rs
-[mypy]: http://mypy-lang.org/
+[ty]: https://docs.astral.sh/ty/
 [just-systems]: https://just.systems/
 
 ## Tests

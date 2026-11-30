@@ -5,7 +5,6 @@ set shell := ["bash", "-uc"]
 
 # File patterns
 watch_files := "find . -type f -not -path '*/\\.*' | grep -i '.*[.]py$' 2> /dev/null"
-py_files := "find . -type f -not -path '*/\\.*' -and -not -path '*/settings/*' -and -not -path '*/migrations/*' | grep -i '.*[.]py$'"
 
 # List all available commands
 default:
@@ -76,20 +75,20 @@ watch-ruff:
         just _entr-warn
     fi
 
-# Run mypy type checker
+# Run ty type checker
 [group: 'lint']
-mypy:
-    uv run mypy $({{ py_files }})
+ty:
+    uv run ty check --error-on-warning
 
-# Watch files and run mypy on change
+# Watch files and run ty on change
 [group: 'lint']
-watch-mypy:
+watch-ty:
     #!/usr/bin/env bash
     set -euo pipefail
     if command -v entr > /dev/null; then
-        {{ py_files }} | entr -c just mypy
+        {{ watch_files }} | entr -c just ty
     else
-        just mypy
+        just ty
         just _entr-warn
     fi
 
