@@ -29,23 +29,17 @@ classifiers = [
   "Typing :: Typed",
 ]
 readme = 'README.md'
-packages = [
-  { include = "*", from = "src" },
-]
-include = [
-  { path = "tests", format = "sdist" },
-]
 keywords = ["django", "slug", "text"]
-homepage = "https://django-slugify-processor.git-pull.com"
 dependencies = [
   "django>=5.2"
 ]
 
 [project.urls]
-"Bug Tracker" = "https://github.com/tony/django-slugify-processor/issues"
+Homepage = "https://django-slugify-processor.git-pull.com"
 Documentation = "https://django-slugify-processor.git-pull.com"
 Repository = "https://github.com/tony/django-slugify-processor"
-Changes = "https://github.com/tony/django-slugify-processor/blob/master/CHANGES"
+Changelog = "https://django-slugify-processor.git-pull.com/history.html"
+Issues = "https://github.com/tony/django-slugify-processor/issues"
 
 [project.optional-dependencies]
 django-extensions = [
