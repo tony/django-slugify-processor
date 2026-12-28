@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.2.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
@@ -79,6 +79,14 @@ jobs:
       - name: Test with pytest
         run: uv run py.test --cov=./ --cov-report=xml
 
+      # Installs only [project].dependencies, so anything imported at runtime
+      # but declared in a dependency group fails here rather than on PyPI.
+      - name: Runtime dependency smoke test
+        run: >
+          uvx --isolated --no-cache
+          --python ${{ matrix.python-version }}
+          --from . python scripts/runtime_dep_smoketest.py
+
       - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -96,7 +104,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.2.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
@@ -105,6 +113,19 @@ jobs:
 
       - name: Build package
         run: uv build
+
+      # These two files are what PyPI serves, so check them before publishing.
+      - name: Smoke test the built wheel
+        run: >
+          uvx --isolated --no-cache
+          --python ${{ matrix.python-version }}
+          --from dist/*.whl python scripts/runtime_dep_smoketest.py
+
+      - name: Smoke test the built sdist
+        run: >
+          uvx --isolated --no-cache
+          --python ${{ matrix.python-version }}
+          --from dist/*.tar.gz python scripts/runtime_dep_smoketest.py
 
       - name: Publish package
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')

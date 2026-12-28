@@ -16,6 +16,7 @@ what was asked for.
 | `src/django_slugify_processor/__about__.py` | Package metadata: version, title, URLs |
 | `test_app/` | Example Django app (model, processors) used by tests and docs |
 | `tests/` | pytest + pytest-django suite; `tests/settings.py` is the Django settings module |
+| `scripts/runtime_dep_smoketest.py` | Checks the package works with only its runtime dependencies |
 | `docs/` | Sphinx site (MyST Markdown) |
 | `CHANGES` | Changelog; rendered as `docs/history.md` |
 | `pyproject.toml` | Metadata, dependencies, ruff/ty/pytest config |
