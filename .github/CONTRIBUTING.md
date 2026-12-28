@@ -155,6 +155,15 @@ Or with [entr(1)]:
 $ just watch-test
 ```
 
+CI also installs the package with only its runtime dependencies, imports
+every module, and slugifies through `text.slugify` and the template filter.
+The release job repeats the check on the built wheel and sdist before
+publishing. Run it locally:
+
+```console
+$ uvx --isolated --no-cache --from . python scripts/runtime_dep_smoketest.py
+```
+
 If a fix loops without progress, stop and say so. Minimize to the smallest
 reproduction, drop debugging cruft, and document the error, the
 reproduction, what you already tried, and your current hypothesis before
