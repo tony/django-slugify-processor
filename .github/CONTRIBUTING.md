@@ -102,9 +102,10 @@ gate it runs has to pass before a change is done.
 [ruff] checks annotations, formatting, and import sorting. [ty] checks the package, tests, example app, and Sphinx configuration. The Django stubs describe model field values and managers. Django validates field names passed to model constructors and queryset filters, and model labels passed to the app registry, at runtime.
 
 Namespace imports
-(`import typing as t`) are preferred over `from module import *`, and every
-module opens with `from __future__ import annotations` — ruff's isort
-config (`required-imports`) enforces the latter automatically. Docstrings
+(`import typing as t`) are preferred for the standard library; third-party
+packages may use `from x import y`. Every module opens with
+`from __future__ import annotations`, which ruff's isort config
+(`required-imports`) enforces. Docstrings
 follow one enforced dialect (NumPy, via `ruff`'s `pydocstyle` rules); see
 [WRITING.md](WRITING.md#docstrings) for what to put in them.
 
